@@ -1,0 +1,530 @@
+/* Paleta de colores y variables globales */
+:root {
+    --primary-dark: #46512F;
+    --secondary-dark: #606C44;
+    --primary-light: #8DA478;
+    --secondary-light: #77865D;
+    --background: #fdfaf6;
+    --swiper-theme-color: var(--primary-dark);
+}
+
+/* Estilos base */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background);
+    /* Color de fondo uniforme para toda la página */
+    color: #333;
+}
+
+/* SECCIÓN 1: BIENVENIDA CON IMAGEN PRINCIPAL */
+.fondo-imagen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    box-sizing: border-box;
+    background: url('Recursos/Header_1.jpg') center/cover no-repeat;
+}
+
+.titulo-principal p {
+    font-size: 1.5rem;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.titulo-principal h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 10px 0 20px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.boton-musica {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    z-index: 10;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.boton-musica:hover {
+    background: var(--primary-light);
+    transform: scale(1.1);
+}
+
+/* SECCIÓN 2: PADRES Y PADRINOS */
+.info-padres {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.info-padres .mensaje-principal {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 50px;
+}
+
+.contenedor-columnas {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.columna {
+    flex: 1;
+    min-width: 250px;
+}
+
+.columna h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--secondary-dark);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.columna p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 5px 0;
+    color: #555;
+}
+
+.contenedor-adicionales {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+    padding-top: 50px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* SECCIÓN 3: CUENTA REGRESIVA */
+.seccion-cuenta-regresiva {
+    padding: 60px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background-color: var(--primary-dark);
+    color: white;
+}
+
+.seccion-cuenta-regresiva h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+.reloj-regresivo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tiempo-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--primary-light);
+    border-radius: 50%;
+}
+
+.tiempo-item .numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.tiempo-item .etiqueta {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+    .reloj-regresivo {
+        gap: 10px;
+    }
+
+    .tiempo-item {
+        width: 75px;
+        height: 75px;
+    }
+
+    .tiempo-item .numero {
+        font-size: 1.8rem;
+    }
+}
+
+/* SECCIÓN 4: CALENDARIO */
+.seccion-calendario {
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.titulo-seccion {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--secondary-dark);
+    margin: 0 0 20px 0;
+}
+
+.calendario {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    /* Caja blanca para que resalte */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.calendario-header p {
+    text-align: center;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--secondary-light);
+    margin: 0 0 20px 0;
+    padding-top: 10px;
+}
+
+.calendario-dias-semana,
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendario-dias-semana div {
+    text-align: center;
+    font-weight: bold;
+    color: var(--secondary-light);
+    padding-bottom: 10px;
+}
+
+.calendario-grid div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.dia-vacio {
+    background-color: transparent;
+}
+
+.dia-boda {
+    background-color: var(--primary-dark) !important;
+    color: white !important;
+    border-radius: 50%;
+    position: relative;
+    font-weight: bold;
+}
+
+.dia-boda::after {
+    content: '♥';
+    position: absolute;
+    font-size: 0.7rem;
+    color: white;
+    bottom: 8px;
+}
+
+
+/* SECCIÓN 5: CARRUSEL DE FOTOS */
+.seccion-carrusel {
+    padding: 60px 0;
+}
+
+.swiper {
+    width: 90%;
+    max-width: 900px;
+    height: 500px;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-pagination-bullet {
+    background: var(--secondary-light) !important;
+    opacity: 0.7 !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--primary-dark) !important;
+    opacity: 1 !important;
+}
+
+/* SECCIÓN 6: LUGAR */
+.seccion-lugar {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.subtitulo-lugar {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--secondary-dark);
+    margin-top: -15px;
+    margin-bottom: 5px;
+}
+
+.direccion-lugar {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.boton-mapa {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: var(--primary-dark);
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.boton-mapa:hover {
+    background-color: var(--primary-light);
+    transform: scale(1.05);
+}
+
+.boton-mapa i {
+    margin-right: 8px;
+}
+
+
+/* SECCIÓN 7: PROGRAMA (LÍNEA DE TIEMPO COMPACTA) */
+.seccion-programa {
+    padding: 60px 20px;
+}
+
+.linea-de-tiempo {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 0;
+    /* Reducimos el padding vertical */
+}
+
+.linea-de-tiempo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    height: 100%;
+    width: 4px;
+    background: var(--primary-light);
+    border-radius: 2px;
+}
+
+.evento-timeline {
+    padding: 5px 40px;
+    /* Reducimos el padding vertical */
+    position: relative;
+    margin-left: 30px;
+    margin-bottom: 15px;
+    /* Reducimos el espacio entre eventos */
+}
+
+.evento-timeline::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 22px;
+    /* Ajustamos la posición vertical del círculo */
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 3px solid var(--primary-dark);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.contenido-timeline {
+    padding: 15px;
+    /* Reducimos el padding de la caja de texto */
+    background: #fff;
+    /* Fondo blanco para que resalte */
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.hora-timeline {
+    font-weight: bold;
+    color: var(--primary-dark);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.contenido-timeline h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.contenido-timeline p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+
+/* SECCIÓN 8: FOTOS INTERMEDIAS A ANCHO COMPLETO */
+.seccion-foto {
+    padding: 0;
+    /* Quitamos el espaciado para que la imagen ocupe todo */
+    line-height: 0;
+    /* Evita espacios extra debajo de la imagen */
+}
+
+.seccion-foto img {
+    /* Aplicamos el estilo a la imagen, no al contenedor */
+    width: 100%;
+    height: auto;
+    /* Quitamos max-width, border-radius y box-shadow */
+}
+
+
+/* SECCIÓN 9: REGLAS E INFORMACIÓN */
+.seccion-reglas-info {
+    padding: 60px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cuadro-info {
+    background-color: #fff;
+    /* Fondo blanco para que resalten */
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.cuadro-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--secondary-dark);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.cuadro-info p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* SECCIÓN 10: CONFIRMACIÓN DE ASISTENCIA */
+.seccion-confirmacion {
+    padding: 60px 20px;
+    background-color: var(--primary-dark);
+    color: white;
+    text-align: center;
+}
+
+.titulo-confirmacion {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.texto-limite {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.boton-confirmar {
+    display: inline-block;
+    padding: 15px 45px;
+    background-color: #fff;
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.boton-confirmar:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+
+.mensaje-final {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    opacity: 0.9;
+}
